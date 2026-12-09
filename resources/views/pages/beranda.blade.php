@@ -344,6 +344,11 @@
         .rs-session-card { flex-wrap: wrap; gap: 10px; }
         .rs-session-card .session-actions { width: 100%; justify-content: flex-end; }
     }
+    @media (max-width: 767.98px) {
+        .rs-alloc-card .alloc-time { font-size: 28px; }
+        .rs-session-card .session-info { min-width: 0; }
+        .rs-quick-stats { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
     @media (max-width: 575.98px) {
         .rs-page-header { flex-direction: column; gap: 8px; }
         .rs-greeting { font-size: 18px; }

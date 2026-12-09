@@ -427,7 +427,7 @@
     @media (max-width: 991.98px) {
         .rs-ring-header { flex-direction: column; gap: 12px; align-items: flex-start; }
         .rs-ring-header .header-actions { width: 100%; flex-wrap: wrap; }
-        .rs-week-selector { flex: 1; justify-content: center; }
+        .rs-week-selector { flex: 1; }
         .rs-chart-card .chart-header { flex-direction: column; gap: 8px; }
         .rs-chart-legend { flex-wrap: wrap; gap: 8px; }
     }
@@ -435,17 +435,18 @@
         .rs-bar-group .bar-label { font-size: 10px; }
         .rs-bar-group .bar-sub   { font-size: 9px; }
         .rs-bar { width: 12px; }
-        .rs-bottom-nav { flex-direction: column; gap: 10px; align-items: flex-start; }
-        .rs-bottom-nav .bn-links { flex-wrap: wrap; gap: 10px; }
         .rs-rekomendasi { flex-direction: column; gap: 12px; }
         .rs-rekomendasi .reko-btn { width: 100%; text-align: center; }
+        .rs-panel-card { margin-bottom: 0; }
     }
     @media (max-width: 575.98px) {
         .rs-metric-card .metric-value { font-size: 24px; }
         .rs-bar-chart { height: 120px; }
-        .rs-bar { width: 10px; }
-        .rs-bar-group { gap: 1px; }
-        .rs-bottom-nav { display: none; }
+        .rs-bar { width: 8px; }
+        .rs-bar-group { gap: 2px; }
+        .rs-chart-legend .leg-item { font-size: 10px; }
+        .rs-fokus-row { flex-direction: column; gap: 4px; }
+        .rs-fokus-row .fr-value { font-size: 11px; }
     }
 </style>
 @endpush
@@ -472,8 +473,7 @@
     <div class="header-actions">
         <div class="rs-week-selector">
             <i class="bi bi-calendar3"></i>
-            Minggu Ini ({{ $startDate->format('j M') }} – {{ $endDate->format('j M Y') }})
-            <i class="bi bi-chevron-down"></i>
+            {{ $startDate->format('j M') }} – {{ $endDate->format('j M Y') }}
         </div>
         <button class="btn btn-rs-outline btn-sm" disabled title="Segera tersedia">
             <i class="bi bi-download me-1"></i>Unduh Rekap

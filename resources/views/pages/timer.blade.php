@@ -717,17 +717,22 @@ function finishSession() {
             selesai_jam:   new Date().toTimeString().slice(0, 8),
         })
     })
-    .then(r => r.json())
+    .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+    })
     .then(data => {
         if (data.success) {
             showToastTimer('Sesi ' + durMenit + ' menit berhasil disimpan!');
             setTimeout(() => window.location.href = '{{ route("timer") }}', 1800);
+        } else {
+            throw new Error(data.message || 'Gagal menyimpan');
         }
     })
-    .catch(() => {
+    .catch(err => {
         btn.disabled = false;
         btn.innerHTML = '<i class="bi bi-check-circle me-1"></i>Selesai &amp; Simpan';
-        showToastTimer('Gagal menyimpan, coba lagi.');
+        showToastTimer('Gagal menyimpan: ' + err.message);
     });
 }
 

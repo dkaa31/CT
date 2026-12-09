@@ -292,13 +292,42 @@
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
         }
 
+        @media (max-width: 991px) {
+            .rs-hero h1 { font-size: 36px; }
+            .rs-status-row { flex-direction: column; align-items: center; }
+            .rs-status-item { max-width: 100%; width: 100%; }
+        }
         @media (max-width: 767px) {
-            .rs-hero h1 { font-size: 30px; }
+            .rs-hero h1 { font-size: 28px; letter-spacing: -1px; }
             .rs-hero .hero-sub { font-size: 14px; }
             .rs-cta h2 { font-size: 24px; }
             .rs-nav .btn-nl { display: none; }
             .rs-step-col:not(:last-child)::after { display: none; }
             .rs-preview-wrap { display: none; }
+            .section-title { font-size: 22px; }
+            .rs-solution-card, .rs-problem-card { padding: 16px; }
+            .rs-feat-card { padding: 18px 16px; }
+            .rs-quote blockquote { font-size: 17px; }
+            .rs-howto .row { gap: 8px; }
+        }
+        @media (max-width: 575px) {
+            .rs-hero { padding: 48px 16px 40px; }
+            .rs-hero h1 { font-size: 24px; }
+            .rs-hero .hero-sub { font-size: 13px; }
+            .hero-actions { flex-direction: column; align-items: stretch; }
+            .hero-actions a { text-align: center; justify-content: center; }
+            .btn-h1, .btn-h2 { width: 100%; }
+            .rs-problem { padding: 48px 16px; }
+            .rs-features { padding: 48px 16px; }
+            .rs-howto { padding: 48px 16px; }
+            .rs-quote-band { padding: 40px 16px; }
+            .rs-cta { padding: 56px 16px; }
+            .rs-cta h2 { font-size: 22px; }
+            .section-title { font-size: 20px; }
+            .rs-feat-card .feat-tags { display: none; }
+            .rs-status-item { padding: 16px; }
+            .btn-cta-primary { width: 100%; justify-content: center; }
+            .rs-nav { padding: 0 16px; }
         }
     </style>
 </head>

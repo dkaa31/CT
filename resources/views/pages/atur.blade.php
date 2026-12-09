@@ -505,6 +505,7 @@
     /* ── RESPONSIVE PENGATURAN ── */
     @media (max-width: 991.98px) {
         .col-lg-4 { margin-top: 0; }
+        .rs-setting-card .sc-header { flex-wrap: wrap; gap: 8px; }
     }
     @media (max-width: 767.98px) {
         .rs-atur-header h1 { font-size: 20px; }
@@ -515,13 +516,16 @@
         .rs-modal { padding: 20px; }
         .rs-modal .modal-actions { flex-direction: column-reverse; }
         .rs-modal .modal-actions button { width: 100%; justify-content: center; }
+        .rs-proyeksi-bar .seg { font-size: 10px; }
+        .rs-data-row { flex-wrap: wrap; }
     }
     @media (max-width: 575.98px) {
-        .rs-setting-card { padding: 16px; }
-        .rs-setting-card .sc-header { flex-direction: row; gap: 8px; }
+        .rs-setting-card { padding: 14px 12px; }
+        .rs-setting-card .sc-header { flex-direction: column; gap: 6px; }
         .rs-proyeksi-bar .seg { font-size: 9px; }
         .rs-profil-card { margin-top: 0; }
         .d-flex.justify-content-between.align-items-start.mb-4 { flex-direction: column; gap: 10px; }
+        .rs-blueprint-card { display: none; }
     }
 </style>
 @endpush

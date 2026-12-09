@@ -322,8 +322,14 @@
         .rs-form-header { flex-direction: column; gap: 12px; align-items: flex-start; }
         .rs-form-header .date-badge { width: 100%; text-align: left; }
     }
+    @media (max-width: 767.98px) {
+        .rs-section-card { padding: 16px 14px; }
+        .rs-scale { gap: 6px; }
+        .rs-sleep-time-row { flex-direction: column; gap: 8px; }
+        .rs-sleep-time-row .arrow-sep { display: none; }
+    }
     @media (max-width: 575.98px) {
-        .rs-section-card { padding: 16px; }
+        .rs-section-card { padding: 14px 12px; }
         .rs-scale { gap: 4px; }
         .rs-scale .scale-btn { padding: 7px 3px; }
         .rs-scale .scale-btn .scale-num { font-size: 14px; }

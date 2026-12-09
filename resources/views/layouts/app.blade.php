@@ -156,14 +156,65 @@
             .rs-toggler { display: flex; }
             .rs-page { padding: 16px 0 40px; }
         }
+        @media (max-width: 767.98px) {
+            /* Typography */
+            h1 { font-size: 22px !important; letter-spacing: -0.5px !important; }
+            h2 { font-size: 18px !important; }
+
+            /* Page */
+            .rs-page { padding: 12px 0 80px; } /* extra bottom for mobile nav */
+
+            /* Cards */
+            .rs-card { padding: 14px 15px; }
+
+            /* Buttons */
+            .btn-rs-primary, .btn-rs-outline { font-size: 13px; padding: 9px 14px; }
+
+            /* Status badge */
+            .rs-status-badge { font-size: 10px; padding: 3px 8px; }
+
+            /* Hide desktop footer text */
+            .rs-footer .footer-right { display: none; }
+
+            /* Row cols adjustment */
+            .row-cols-auto > * { width: 100%; }
+        }
         @media (max-width: 575.98px) {
             body { font-size: 13px; }
-            .rs-page { padding: 12px 0 32px; }
-            .rs-card { padding: 14px 16px; }
-            .btn-rs-primary, .btn-rs-outline { font-size: 12px; padding: 8px 14px; }
-            .rs-status-badge { font-size: 10px; padding: 3px 7px; }
-            .rs-footer .footer-right { display: none; }
             h1 { font-size: 20px !important; }
+            .rs-page { padding: 10px 0 72px; }
+            .rs-card { padding: 12px 14px; }
+            .btn-rs-primary, .btn-rs-outline { font-size: 12px; padding: 8px 12px; }
+            .btn-sm { padding: 5px 10px !important; font-size: 11px !important; }
+        }
+
+        /* ══ BOTTOM NAV (mobile) ══ */
+        .rs-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: var(--rs-white);
+            border-top: 1.5px solid var(--rs-border);
+            z-index: 1020;
+            padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+        }
+        .rs-bottom-nav .bn-links {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .rs-bottom-nav .bn-links a {
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+            font-size: 10px; font-weight: 600; color: var(--rs-muted);
+            text-decoration: none; padding: 4px 8px; border-radius: 8px;
+            transition: color 0.15s;
+            min-width: 56px;
+        }
+        .rs-bottom-nav .bn-links a i { font-size: 18px; }
+        .rs-bottom-nav .bn-links a.active { color: var(--rs-black); }
+        .rs-bottom-nav .bn-links a:hover { color: var(--rs-black); }
+        @media (max-width: 991.98px) {
+            .rs-bottom-nav { display: block; }
         }
     </style>
 
@@ -182,6 +233,34 @@
             </div>
         </div>
     </main>
+
+    {{-- Bottom Navigation (mobile/tablet) --}}
+    @auth
+    <nav class="rs-bottom-nav">
+        <div class="bn-links">
+            <a href="{{ route('beranda') }}" class="{{ request()->routeIs('beranda') ? 'active' : '' }}">
+                <i class="bi bi-house{{ request()->routeIs('beranda') ? '-fill' : '' }}"></i>
+                Beranda
+            </a>
+            <a href="{{ route('timer') }}" class="{{ request()->routeIs('timer') ? 'active' : '' }}">
+                <i class="bi bi-stopwatch{{ request()->routeIs('timer') ? '-fill' : '' }}"></i>
+                Timer
+            </a>
+            <a href="{{ route('catat') }}" class="{{ request()->routeIs('catat') ? 'active' : '' }}">
+                <i class="bi bi-journal{{ request()->routeIs('catat') ? '-text' : '' }}"></i>
+                Catat
+            </a>
+            <a href="{{ route('ringkasan') }}" class="{{ request()->routeIs('ringkasan') ? 'active' : '' }}">
+                <i class="bi bi-graph-up{{ request()->routeIs('ringkasan') ? '-arrow' : '' }}"></i>
+                Ringkasan
+            </a>
+            <a href="{{ route('atur') }}" class="{{ request()->routeIs('atur') ? 'active' : '' }}">
+                <i class="bi bi-gear{{ request()->routeIs('atur') ? '-fill' : '' }}"></i>
+                Atur
+            </a>
+        </div>
+    </nav>
+    @endauth
 
     @include('partials.footer')
 
