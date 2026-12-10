@@ -905,6 +905,86 @@
     <span id="toastText">Pengaturan tersimpan.</span>
 </div>
 
+{{-- Script profil inline agar tersedia sebelum @stack('scripts') --}}
+<script>
+function toggleEditProfil(show) {
+    document.getElementById('profilForm').style.display   = show ? 'block' : 'none';
+    document.getElementById('profilStatik').style.display = show ? 'none'  : 'block';
+}
+
+async function simpanProfil() {
+    const password        = document.getElementById('editPassword').value;
+    const passwordConfirm = document.getElementById('editPasswordConfirm').value;
+
+    if (password && password !== passwordConfirm) {
+        showToast('❌ Konfirmasi password tidak cocok.', false); return;
+    }
+    if (password && password.length < 8) {
+        showToast('❌ Password minimal 8 karakter.', false); return;
+    }
+
+    try {
+        const res = await fetch('{{ route("profil.update") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify({
+                name:                  document.getElementById('editNama').value,
+                nim:                   document.getElementById('editNim').value,
+                prodi:                 document.getElementById('editProdi').value,
+                semester:              document.getElementById('editSemester').value,
+                beban_sks:             document.getElementById('editSks').value,
+                tanggal_mulai_kuliah:  document.getElementById('editTanggalMulai').value || null,
+                email:                 document.getElementById('editEmail').value,
+                password:              password || null,
+                password_confirmation: passwordConfirm || null,
+            }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+            const firstError = data.errors
+                ? Object.values(data.errors)[0][0]
+                : (data.message || 'Gagal menyimpan.');
+            showToast('❌ ' + firstError, false);
+            return;
+        }
+
+        const nama  = document.getElementById('editNama').value;
+        const nim   = document.getElementById('editNim').value;
+        const prodi = document.getElementById('editProdi').value;
+        const sks   = document.getElementById('editSks').value;
+        const sem   = document.getElementById('editSemester').value;
+
+        document.getElementById('profilNamaDisplay').textContent  = nama;
+        document.getElementById('profilNimDisplay').textContent   = 'NIM: ' + (nim || '-');
+        document.getElementById('profilProdiDisplay').textContent = prodi || 'Prodi belum diisi';
+        document.getElementById('profilAvatar').textContent       = nama.charAt(0).toUpperCase();
+        document.getElementById('displaySemester').textContent    = sem;
+        document.getElementById('displaySks').textContent         = sks + ' SKS';
+
+        const tglMulai = document.getElementById('editTanggalMulai').value;
+        if (tglMulai) {
+            const hari  = Math.floor((Date.now() - new Date(tglMulai)) / (1000 * 60 * 60 * 24));
+            const pekan = Math.max(1, Math.floor(hari / 7) + 1);
+            document.getElementById('displayPekan').textContent = 'Pekan ke-' + pekan;
+        }
+
+        document.getElementById('editPassword').value        = '';
+        document.getElementById('editPasswordConfirm').value = '';
+
+        showToast('✓ ' + data.message);
+        toggleEditProfil(false);
+
+    } catch (e) {
+        showToast('❌ Koneksi ke server gagal.', false);
+    }
+}
+</script>
+
 @endsection
 
 @push('scripts')
@@ -1003,88 +1083,8 @@ async function hapusSemuaData() {
     }
 }
 
-// ══ TOGGLE FORM EDIT PROFIL ══
-function toggleEditProfil(show) {
-    document.getElementById('profilForm').style.display   = show ? 'block' : 'none';
-    document.getElementById('profilStatik').style.display = show ? 'none'  : 'block';
-}
-
-// ══ SIMPAN PROFIL KE SERVER ══
-async function simpanProfil() {
-    const password        = document.getElementById('editPassword').value;
-    const passwordConfirm = document.getElementById('editPasswordConfirm').value;
-
-    if (password && password !== passwordConfirm) {
-        showToast('❌ Konfirmasi password tidak cocok.', false);
-        return;
-    }
-    if (password && password.length < 8) {
-        showToast('❌ Password minimal 8 karakter.', false);
-        return;
-    }
-
-    try {
-        const res = await fetch('{{ route("profil.update") }}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                'Accept': 'application/json',
-            },
-            body: JSON.stringify({
-                name:                  document.getElementById('editNama').value,
-                nim:                   document.getElementById('editNim').value,
-                prodi:                 document.getElementById('editProdi').value,
-                semester:              document.getElementById('editSemester').value,
-                beban_sks:             document.getElementById('editSks').value,
-                tanggal_mulai_kuliah:  document.getElementById('editTanggalMulai').value || null,
-                email:                 document.getElementById('editEmail').value,
-                password:              password || null,
-                password_confirmation: passwordConfirm || null,
-            }),
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-            const firstError = data.errors ? Object.values(data.errors)[0][0] : (data.message || 'Gagal menyimpan.');
-            showToast('❌ ' + firstError, false);
-            return;
-        }
-
-        // Update tampilan statis langsung tanpa reload
-        const nama  = document.getElementById('editNama').value;
-        const nim   = document.getElementById('editNim').value;
-        const prodi = document.getElementById('editProdi').value;
-        const sks   = document.getElementById('editSks').value;
-        const sem   = document.getElementById('editSemester').value;
-
-        document.getElementById('profilNamaDisplay').textContent  = nama;
-        document.getElementById('profilNimDisplay').textContent   = 'NIM: ' + (nim || '-');
-        document.getElementById('profilProdiDisplay').textContent = prodi || 'Prodi belum diisi';
-        document.getElementById('profilAvatar').textContent       = nama.charAt(0).toUpperCase();
-        document.getElementById('displaySemester').textContent    = sem;
-        document.getElementById('displaySks').textContent         = sks + ' SKS';
-
-        // Hitung pekan kuliah di client
-        const tglMulai = document.getElementById('editTanggalMulai').value;
-        if (tglMulai) {
-            const hari  = Math.floor((Date.now() - new Date(tglMulai)) / (1000 * 60 * 60 * 24));
-            const pekan = Math.max(1, Math.floor(hari / 7) + 1);
-            document.getElementById('displayPekan').textContent = 'Pekan ke-' + pekan;
-        }
-
-        document.getElementById('editPassword').value        = '';
-        document.getElementById('editPasswordConfirm').value = '';
-
-        showToast('✓ ' + data.message);
-        toggleEditProfil(false);
-
-    } catch (e) {
-        showToast('❌ Koneksi ke server gagal.', false);
-    }
-}
-
-
+// ══ TOAST ══
+function showToast(msg, ok = true) {
     const toast = document.getElementById('toastMsg');
     const text  = document.getElementById('toastText');
     text.textContent = msg;
