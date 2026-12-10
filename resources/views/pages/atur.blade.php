@@ -747,6 +747,14 @@
                 </div>
 
                 <div>
+                    <label class="rs-input-label">Username</label>
+                    <input type="text" id="editUsername" class="rs-select" style="font-weight:400;"
+                        value="{{ auth()->user()->username ?? '' }}" placeholder="Contoh: budi.santoso"
+                        maxlength="30" autocapitalize="none" spellcheck="false">
+                    <div class="rs-input-hint">3–30 karakter: huruf kecil, angka, titik, atau garis bawah. Bisa dipakai untuk masuk selain email.</div>
+                </div>
+
+                <div>
                     <label class="rs-input-label">NIM</label>
                     <input type="text" id="editNim" class="rs-select" style="font-weight:400;"
                         value="{{ auth()->user()->nim ?? '' }}" placeholder="Nomor Induk Mahasiswa">
@@ -927,6 +935,7 @@ async function simpanProfil() {
             },
             body: JSON.stringify({
                 name:                  document.getElementById('editNama').value,
+                username:              document.getElementById('editUsername').value,
                 nim:                   document.getElementById('editNim').value,
                 prodi:                 document.getElementById('editProdi').value,
                 semester:              document.getElementById('editSemester').value,

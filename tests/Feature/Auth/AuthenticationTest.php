@@ -17,29 +17,66 @@ class AuthenticationTest extends TestCase
         $response->assertStatus(200);
     }
 
-    public function test_users_can_authenticate_using_the_login_screen(): void
+    public function test_users_can_authenticate_with_their_email(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->mahasiswa()->create();
 
         $response = $this->post('/login', [
-            'email' => $user->email,
+            'login' => $user->email,
             'password' => 'password',
         ]);
 
-        $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $this->assertAuthenticatedAs($user);
+        $response->assertRedirect(route('beranda', absolute: false));
+    }
+
+    public function test_users_can_authenticate_with_their_username(): void
+    {
+        $user = User::factory()->mahasiswa()->create(['username' => 'budi.santoso']);
+
+        $response = $this->post('/login', [
+            'login' => 'budi.santoso',
+            'password' => 'password',
+        ]);
+
+        $this->assertAuthenticatedAs($user);
+        $response->assertRedirect(route('beranda', absolute: false));
+    }
+
+    public function test_username_login_ignores_letter_case_and_surrounding_spaces(): void
+    {
+        $user = User::factory()->mahasiswa()->create(['username' => 'budi.santoso']);
+
+        $this->post('/login', [
+            'login' => '  Budi.Santoso ',
+            'password' => 'password',
+        ]);
+
+        $this->assertAuthenticatedAs($user);
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['username' => 'budi.santoso']);
 
-        $this->post('/login', [
-            'email' => $user->email,
+        $response = $this->post('/login', [
+            'login' => 'budi.santoso',
             'password' => 'wrong-password',
         ]);
 
         $this->assertGuest();
+        $response->assertSessionHasErrors(['login' => trans('auth.failed')]);
+    }
+
+    public function test_login_requires_an_email_or_username(): void
+    {
+        $response = $this->post('/login', [
+            'login' => '',
+            'password' => 'password',
+        ]);
+
+        $this->assertGuest();
+        $response->assertSessionHasErrors(['login' => 'Email atau username wajib diisi.']);
     }
 
     public function test_users_can_logout(): void

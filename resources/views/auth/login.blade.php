@@ -27,10 +27,11 @@
     @csrf
 
     <div class="rs-form-group">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" class="rs-input {{ $errors->has('email') ? 'is-invalid' : '' }}"
-            value="{{ old('email') }}" placeholder="mahasiswa@universitas.ac.id" required autofocus autocomplete="username">
-        @error('email')
+        <label for="login">Email atau Username</label>
+        <input type="text" id="login" name="login" class="rs-input {{ $errors->has('login') ? 'is-invalid' : '' }}"
+            value="{{ old('login') }}" placeholder="email@kampus.ac.id atau username" required autofocus
+            autocomplete="username" autocapitalize="none" spellcheck="false">
+        @error('login')
             <span class="error-msg">{{ $message }}</span>
         @enderror
     </div>

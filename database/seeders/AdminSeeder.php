@@ -14,15 +14,16 @@ class AdminSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@restudy.id'],
             [
-                'name'     => 'Administrator',
-                'nim'      => null,
+                'name' => 'Administrator',
+                'username' => 'admin',
+                'nim' => null,
                 'semester' => null,
-                'email'    => 'admin@restudy.id',
+                'email' => 'admin@restudy.id',
                 'password' => Hash::make('admin123'),
-                'role'     => 'admin',
+                'role' => 'admin',
             ]
         );
 
-        $this->command->info('Akun admin dibuat: admin@restudy.id / admin123');
+        $this->command->info('Akun admin dibuat: admin@restudy.id (username: admin) / admin123');
     }
 }

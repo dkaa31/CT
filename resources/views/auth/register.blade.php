@@ -26,6 +26,17 @@
     </div>
 
     <div class="rs-form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username"
+            class="rs-input {{ $errors->has('username') ? 'is-invalid' : '' }}"
+            value="{{ old('username') }}" placeholder="Contoh: budi.santoso" required
+            minlength="3" maxlength="30" pattern="[a-zA-Z0-9._]+" autocomplete="username"
+            autocapitalize="none" spellcheck="false">
+        <span style="font-size:11px;color:#8a8a8a;display:block;margin-top:4px;">3–30 karakter: huruf kecil, angka, titik, atau garis bawah. Bisa dipakai untuk masuk selain email.</span>
+        @error('username')<span class="error-msg">{{ $message }}</span>@enderror
+    </div>
+
+    <div class="rs-form-group">
         <label for="nim">NIM</label>
         <input type="text" id="nim" name="nim"
             class="rs-input {{ $errors->has('nim') ? 'is-invalid' : '' }}"
