@@ -288,6 +288,23 @@
     .rs-checklist-item input[type=checkbox] { accent-color: var(--rs-black); width: 14px; height: 14px; cursor: pointer; }
     .rs-checklist-item label { cursor: pointer; margin: 0; flex: 1; }
     .rs-checklist-item label.checked { text-decoration: line-through; color: var(--rs-muted); }
+    .rs-checklist-item .btn-hapus-item {
+        background: none; border: none; padding: 2px 4px;
+        color: var(--rs-muted); font-size: 11px; cursor: pointer; line-height: 1;
+    }
+    .rs-checklist-item .btn-hapus-item:hover { color: #c62828; }
+    .rs-checklist-empty { font-size: 12px; color: var(--rs-muted); padding: 4px 0 8px; }
+    .rs-checklist-add { display: flex; gap: 6px; margin-top: 8px; }
+    .rs-checklist-add input {
+        flex: 1; min-width: 0; font-size: 12px; padding: 6px 10px;
+        border: 1.5px solid var(--rs-border); border-radius: 6px; outline: none;
+        background: var(--rs-light);
+    }
+    .rs-checklist-add input:focus { border-color: var(--rs-muted); background: var(--rs-white); }
+    .rs-checklist-add button {
+        font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 6px;
+        border: 1.5px solid var(--rs-black); background: var(--rs-black); color: var(--rs-white); cursor: pointer;
+    }
 
     /* ── BALANCE MINI ── */
     .rs-balance-mini .bm-row {
@@ -493,27 +510,22 @@
         <div class="rs-notes-card">
             <div class="notes-header">
                 <span class="notes-title">Catatan Cepat Sesi</span>
-                <span class="notes-auto">Otomatis Tersimpan</span>
+                <span class="notes-auto" title="Catatan dan checklist hanya tersimpan di browser ini">Tersimpan di browser ini</span>
             </div>
 
             <div class="notes-sub-label">IDE / Rangkuman Singkat</div>
             <textarea rows="3" placeholder="Tulis baris kode yang ingin ditanyakan ke dosen atau poin tugas praktikum..." id="quickNote"></textarea>
 
-            <div class="notes-sub-label">Checklist Praktikum Minggu 3</div>
-            <div>
-                <div class="rs-checklist-item">
-                    <input type="checkbox" id="c1" checked onchange="toggleCheck(this)">
-                    <label for="c1" class="checked">Setup compiler gcc &amp; ide code</label>
-                </div>
-                <div class="rs-checklist-item">
-                    <input type="checkbox" id="c2" checked onchange="toggleCheck(this)">
-                    <label for="c2" class="checked">Latihan 1: Percabangan IF-ELSE</label>
-                </div>
-                <div class="rs-checklist-item">
-                    <input type="checkbox" id="c3" onchange="toggleCheck(this)">
-                    <label for="c3">Latihan 2: Looping nested for-loop</label>
-                </div>
+            <div class="notes-sub-label">Checklist Sesi</div>
+            <div id="checklistList"></div>
+            <div class="rs-checklist-empty" id="checklistEmpty">
+                Belum ada item. Tulis poin yang ingin kamu selesaikan di sesi ini.
             </div>
+            <form class="rs-checklist-add" onsubmit="tambahChecklist(event)">
+                <input type="text" id="checklistInput" maxlength="120"
+                    placeholder="Tambah item, lalu tekan Enter" autocomplete="off">
+                <button type="submit">Tambah</button>
+            </form>
         </div>
 
         {{-- Keseimbangan Hari Ini --}}
@@ -762,21 +774,95 @@ function showToastTimer(msg) {
     setTimeout(() => t.remove(), 3000);
 }
 
-// ══ CHECKLIST TOGGLE ══
-function toggleCheck(cb) {
-    const label = cb.nextElementSibling;
-    if (cb.checked) label.classList.add('checked');
-    else            label.classList.remove('checked');
+// ══ CHECKLIST (diisi sendiri oleh user, disimpan per akun di browser) ══
+const CHECKLIST_KEY = 'restudy_checklist_{{ auth()->id() }}';
+let checklistItems = [];
+
+function muatChecklist() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '[]');
+        checklistItems = Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+        checklistItems = [];
+    }
+}
+
+function simpanChecklist() {
+    localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checklistItems));
+}
+
+function renderChecklist() {
+    const list = document.getElementById('checklistList');
+    list.replaceChildren();
+
+    checklistItems.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'rs-checklist-item';
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.id = 'cl-' + index;
+        cb.checked = item.selesai;
+        cb.addEventListener('change', () => {
+            checklistItems[index].selesai = cb.checked;
+            simpanChecklist();
+            renderChecklist();
+        });
+
+        const label = document.createElement('label');
+        label.htmlFor = cb.id;
+        label.textContent = item.teks;
+        if (item.selesai) label.classList.add('checked');
+
+        const hapus = document.createElement('button');
+        hapus.type = 'button';
+        hapus.className = 'btn-hapus-item';
+        hapus.title = 'Hapus item';
+        hapus.setAttribute('aria-label', 'Hapus item: ' + item.teks);
+        hapus.innerHTML = '<i class="bi bi-x-lg"></i>';
+        hapus.addEventListener('click', () => {
+            checklistItems.splice(index, 1);
+            simpanChecklist();
+            renderChecklist();
+        });
+
+        row.append(cb, label, hapus);
+        list.appendChild(row);
+    });
+
+    document.getElementById('checklistEmpty').style.display = checklistItems.length ? 'none' : 'block';
+}
+
+function tambahChecklist(event) {
+    event.preventDefault();
+    const input = document.getElementById('checklistInput');
+    const teks = input.value.trim();
+    if (!teks) return;
+
+    checklistItems.push({ teks, selesai: false });
+    simpanChecklist();
+    renderChecklist();
+    input.value = '';
+    input.focus();
 }
 
 // ══ AUTO-SAVE CATATAN & INIT ══
 document.addEventListener('DOMContentLoaded', () => {
+    const NOTE_KEY = 'restudy_quicknote_{{ auth()->id() }}';
     const note = document.getElementById('quickNote');
-    const saved = localStorage.getItem('restudy_quicknote');
+    const legacyNote = localStorage.getItem('restudy_quicknote');
+    if (legacyNote !== null) {
+        if (localStorage.getItem(NOTE_KEY) === null) localStorage.setItem(NOTE_KEY, legacyNote);
+        localStorage.removeItem('restudy_quicknote');
+    }
+    const saved = localStorage.getItem(NOTE_KEY);
     if (saved) note.value = saved;
     note.addEventListener('input', () => {
-        localStorage.setItem('restudy_quicknote', note.value);
+        localStorage.setItem(NOTE_KEY, note.value);
     });
+
+    muatChecklist();
+    renderChecklist();
 
     // Set initial circle
     document.getElementById('timerCircle').style.strokeDasharray = circumference;
