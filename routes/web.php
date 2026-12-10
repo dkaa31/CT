@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CatatanHarianController;
 use App\Http\Controllers\SesiBelajarController;
 use App\Http\Controllers\PengaturanController;
+use App\Http\Controllers\ProfilController;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,6 +37,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::post('/atur',    [PengaturanController::class, 'simpan'])->name('atur.simpan');
     Route::get('/atur/ekspor',  [PengaturanController::class, 'ekspor'])->name('atur.ekspor');
     Route::post('/atur/hapus-data', [PengaturanController::class, 'hapusData'])->name('atur.hapus');
+    Route::post('/profil',         [ProfilController::class, 'update'])->name('profil.update');
     Route::get('/timer',     [SesiBelajarController::class, 'index'])->name('timer');
     Route::post('/sesi',     [SesiBelajarController::class, 'store'])->name('sesi.store');
     Route::post('/sesi/jeda',[SesiBelajarController::class, 'simpanJeda'])->name('sesi.jeda');

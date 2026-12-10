@@ -386,7 +386,13 @@
         <div class="rs-date-info">
             <i class="bi bi-calendar3"></i>
             {{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM YYYY') }}
-            <span class="week-badge">Pekan {{ ceil(\Carbon\Carbon::now()->dayOfYear / 7) }} Perkuliahan</span>
+            <span class="week-badge">
+    @if(auth()->user()->pekan_kuliah)
+        Pekan ke-{{ auth()->user()->pekan_kuliah }} Perkuliahan
+    @else
+        Pekan {{ ceil(\Carbon\Carbon::now()->dayOfYear / 7) }}
+    @endif
+</span>
         </div>
     </div>
     <div class="rs-sks-box">

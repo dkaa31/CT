@@ -728,35 +728,131 @@
 {{-- ══ KOLOM KANAN: Profil + Blueprint ══ --}}
 <div class="col-lg-4">
 
-    {{-- Profil Wireframe --}}
+    {{-- Profil Mahasiswa --}}
     <div class="rs-profil-card">
         <div class="profil-header">
-            <span class="profil-label">Profil Wireframe</span>
+            <span class="profil-label">Profil Mahasiswa</span>
             <span class="aktif-badge">Aktif</span>
         </div>
-        <div class="profil-avatar">
+        <div class="profil-avatar" id="profilAvatar">
             {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
         </div>
-        <div class="profil-name">{{ auth()->user()->name }}</div>
-        <div class="profil-nim">NIM: {{ auth()->user()->nim ?? '-' }}</div>
-        <div class="profil-faculty">Program Studi Ilmu Komputer</div>
+        <div class="profil-name" id="profilNamaDisplay">{{ auth()->user()->name }}</div>
+        <div class="profil-nim" id="profilNimDisplay">NIM: {{ auth()->user()->nim ?? '-' }}</div>
+        <div class="profil-faculty" id="profilProdiDisplay">{{ auth()->user()->prodi ?? 'Prodi belum diisi' }}</div>
 
-        <div class="rs-profil-row">
-            <span class="pr-label">Semester:</span>
-            <span class="pr-value">{{ auth()->user()->semester ?? '1' }} ({{ now()->month >= 7 ? 'Ganjil' : 'Genap' }})</span>
-        </div>
-        <div class="rs-profil-row">
-            <span class="pr-label">Target Belajar:</span>
-            <span class="pr-value" id="profilTarget">{{ $pengaturan->target_belajar_jam }} Jam / hari</span>
-        </div>
-        <div class="rs-profil-row">
-            <span class="pr-label">Target Tidur:</span>
-            <span class="pr-value" style="color:#2d6a4f;">{{ $pengaturan->target_tidur_jam }} Jam / hari</span>
+        {{-- ── FORM EDIT (tersembunyi secara default) ── --}}
+        <div id="profilForm" style="display:none;margin-top:12px;">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+
+                <div>
+                    <label class="rs-input-label">Nama Lengkap</label>
+                    <input type="text" id="editNama" class="rs-select" style="font-weight:400;"
+                        value="{{ auth()->user()->name }}" placeholder="Nama Lengkap">
+                </div>
+
+                <div>
+                    <label class="rs-input-label">NIM</label>
+                    <input type="text" id="editNim" class="rs-select" style="font-weight:400;"
+                        value="{{ auth()->user()->nim ?? '' }}" placeholder="Nomor Induk Mahasiswa">
+                </div>
+
+                <div>
+                    <label class="rs-input-label">Program Studi</label>
+                    <input type="text" id="editProdi" class="rs-select" style="font-weight:400;"
+                        value="{{ auth()->user()->prodi ?? '' }}" placeholder="Contoh: Teknik Informatika">
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <div>
+                        <label class="rs-input-label">Semester</label>
+                        <div class="rs-select-wrap">
+                            <select class="rs-select" id="editSemester">
+                                @for($i = 1; $i <= 14; $i++)
+                                    <option value="{{ $i }}" {{ (auth()->user()->semester == $i) ? 'selected' : '' }}>
+                                        Sem. {{ $i }}
+                                    </option>
+                                @endfor
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="rs-input-label">Beban SKS</label>
+                        <input type="number" id="editSks" class="rs-select" style="font-weight:400;"
+                            value="{{ auth()->user()->beban_sks ?? 20 }}"
+                            min="1" max="160" placeholder="SKS">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="rs-input-label">
+                        <i class="bi bi-calendar3 me-1"></i>Tanggal Mulai Kuliah
+                    </label>
+                    <input type="date" id="editTanggalMulai" class="rs-select" style="font-weight:400;"
+                        value="{{ auth()->user()->tanggal_mulai_kuliah ? auth()->user()->tanggal_mulai_kuliah->format('Y-m-d') : '' }}">
+                    <div class="rs-input-hint">Dipakai untuk menghitung pekan kuliah saat ini secara otomatis.</div>
+                </div>
+
+                <div>
+                    <label class="rs-input-label">Email</label>
+                    <input type="email" id="editEmail" class="rs-select" style="font-weight:400;"
+                        value="{{ auth()->user()->email }}" placeholder="email@kampus.ac.id">
+                </div>
+
+                <div>
+                    <label class="rs-input-label">
+                        Password Baru
+                        <span style="font-weight:400;color:var(--rs-muted);">(kosongkan jika tidak diganti)</span>
+                    </label>
+                    <input type="password" id="editPassword" class="rs-select" style="font-weight:400;"
+                        placeholder="Min. 8 karakter">
+                </div>
+                <div>
+                    <label class="rs-input-label">Konfirmasi Password Baru</label>
+                    <input type="password" id="editPasswordConfirm" class="rs-select" style="font-weight:400;"
+                        placeholder="Ulangi password baru">
+                </div>
+
+                <div style="display:flex;gap:8px;margin-top:4px;">
+                    <button class="btn btn-rs-primary btn-sm flex-fill" onclick="simpanProfil()">
+                        <i class="bi bi-check-circle me-1"></i>Simpan
+                    </button>
+                    <button class="btn btn-rs-outline btn-sm" onclick="toggleEditProfil(false)">
+                        Batal
+                    </button>
+                </div>
+            </div>
         </div>
 
-        <a href="{{ route('atur') }}" class="btn btn-rs-outline w-100 mt-3 btn-sm">
-            <i class="bi bi-pencil me-1"></i>Perbarui Metadata Mahasiswa
-        </a>
+        {{-- ── TAMPILAN STATIS (default) ── --}}
+        <div id="profilStatik">
+            <div class="rs-profil-row">
+                <span class="pr-label">Semester:</span>
+                <span class="pr-value" id="displaySemester">{{ auth()->user()->semester ?? '-' }}</span>
+            </div>
+            <div class="rs-profil-row">
+                <span class="pr-label">Beban SKS:</span>
+                <span class="pr-value" id="displaySks">{{ auth()->user()->beban_sks ?? 20 }} SKS</span>
+            </div>
+            <div class="rs-profil-row">
+                <span class="pr-label">Pekan Kuliah:</span>
+                <span class="pr-value" style="color:#2d6a4f;" id="displayPekan">
+                    @if(auth()->user()->pekan_kuliah)
+                        Pekan ke-{{ auth()->user()->pekan_kuliah }}
+                    @else
+                        <span style="color:var(--rs-muted);font-weight:400;">Isi tanggal mulai kuliah</span>
+                    @endif
+                </span>
+            </div>
+            <div class="rs-profil-row">
+                <span class="pr-label">Target Belajar:</span>
+                <span class="pr-value" id="profilTarget">{{ $pengaturan->target_belajar_jam }} Jam / hari</span>
+            </div>
+
+            <button class="btn btn-rs-outline w-100 mt-3 btn-sm" onclick="toggleEditProfil(true)">
+                <i class="bi bi-pencil me-1"></i>Edit Profil
+            </button>
+        </div>
     </div>
 
     {{-- Blueprint Lo-Fi --}}
@@ -907,8 +1003,88 @@ async function hapusSemuaData() {
     }
 }
 
-// ══ TOAST ══
-function showToast(msg, ok = true) {
+// ══ TOGGLE FORM EDIT PROFIL ══
+function toggleEditProfil(show) {
+    document.getElementById('profilForm').style.display   = show ? 'block' : 'none';
+    document.getElementById('profilStatik').style.display = show ? 'none'  : 'block';
+}
+
+// ══ SIMPAN PROFIL KE SERVER ══
+async function simpanProfil() {
+    const password        = document.getElementById('editPassword').value;
+    const passwordConfirm = document.getElementById('editPasswordConfirm').value;
+
+    if (password && password !== passwordConfirm) {
+        showToast('❌ Konfirmasi password tidak cocok.', false);
+        return;
+    }
+    if (password && password.length < 8) {
+        showToast('❌ Password minimal 8 karakter.', false);
+        return;
+    }
+
+    try {
+        const res = await fetch('{{ route("profil.update") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify({
+                name:                  document.getElementById('editNama').value,
+                nim:                   document.getElementById('editNim').value,
+                prodi:                 document.getElementById('editProdi').value,
+                semester:              document.getElementById('editSemester').value,
+                beban_sks:             document.getElementById('editSks').value,
+                tanggal_mulai_kuliah:  document.getElementById('editTanggalMulai').value || null,
+                email:                 document.getElementById('editEmail').value,
+                password:              password || null,
+                password_confirmation: passwordConfirm || null,
+            }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+            const firstError = data.errors ? Object.values(data.errors)[0][0] : (data.message || 'Gagal menyimpan.');
+            showToast('❌ ' + firstError, false);
+            return;
+        }
+
+        // Update tampilan statis langsung tanpa reload
+        const nama  = document.getElementById('editNama').value;
+        const nim   = document.getElementById('editNim').value;
+        const prodi = document.getElementById('editProdi').value;
+        const sks   = document.getElementById('editSks').value;
+        const sem   = document.getElementById('editSemester').value;
+
+        document.getElementById('profilNamaDisplay').textContent  = nama;
+        document.getElementById('profilNimDisplay').textContent   = 'NIM: ' + (nim || '-');
+        document.getElementById('profilProdiDisplay').textContent = prodi || 'Prodi belum diisi';
+        document.getElementById('profilAvatar').textContent       = nama.charAt(0).toUpperCase();
+        document.getElementById('displaySemester').textContent    = sem;
+        document.getElementById('displaySks').textContent         = sks + ' SKS';
+
+        // Hitung pekan kuliah di client
+        const tglMulai = document.getElementById('editTanggalMulai').value;
+        if (tglMulai) {
+            const hari  = Math.floor((Date.now() - new Date(tglMulai)) / (1000 * 60 * 60 * 24));
+            const pekan = Math.max(1, Math.floor(hari / 7) + 1);
+            document.getElementById('displayPekan').textContent = 'Pekan ke-' + pekan;
+        }
+
+        document.getElementById('editPassword').value        = '';
+        document.getElementById('editPasswordConfirm').value = '';
+
+        showToast('✓ ' + data.message);
+        toggleEditProfil(false);
+
+    } catch (e) {
+        showToast('❌ Koneksi ke server gagal.', false);
+    }
+}
+
+
     const toast = document.getElementById('toastMsg');
     const text  = document.getElementById('toastText');
     text.textContent = msg;
