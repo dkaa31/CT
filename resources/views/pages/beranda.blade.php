@@ -384,7 +384,6 @@
             <span class="role-tag">(Mhs. Semester {{ auth()->user()->semester ?? '1' }})</span>
         </div>
         <div class="rs-date-info">
-            <i class="bi bi-calendar3"></i>
             {{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM YYYY') }}
             <span class="week-badge">
     @if(auth()->user()->pekan_kuliah)
@@ -397,7 +396,7 @@
     </div>
     <div class="rs-sks-box">
         <div class="sks-label">Beban Bebas SKS</div>
-        <div class="sks-value">21 SKS Aktif &nbsp;<i class="bi bi-building-fill-gear" style="font-size:16px;"></i></div>
+        <div class="sks-value">21 SKS Aktif</div>
     </div>
 </div>
 
@@ -411,7 +410,7 @@
             </span>
         </div>
         <span class="rs-status-badge {{ $catatanHariIni ? $catatanHariIni->status_class : 'seimbang' }}">
-            <i class="bi bi-bar-chart-fill me-1"></i>STATUS HARI INI: {{ $catatanHariIni ? $catatanHariIni->status_harian : 'SEIMBANG' }}
+            STATUS HARI INI: {{ $catatanHariIni ? $catatanHariIni->status_harian : 'SEIMBANG' }}
         </span>
     </div>
 
@@ -451,13 +450,12 @@
                     <div class="alloc-label">Alokasi Akademik</div>
                     <div class="alloc-title">Waktu Belajar Hari Ini</div>
                 </div>
-                <div class="icon-box"><i class="bi bi-book-fill"></i></div>
             </div>
             <div class="alloc-time">
                 {{ intdiv($totalBelajarMenit, 60) }} <span>Jam</span> {{ $totalBelajarMenit % 60 }} <span>Menit</span>
             </div>
             <div class="alloc-target">
-                <i class="bi bi-flag me-1"></i>Target Harian: {{ intdiv($targetBelajarMenit, 60) }} Jam
+                Target Harian: {{ intdiv($targetBelajarMenit, 60) }} Jam
                 @if($totalBelajarMenit < $targetBelajarMenit)
                     (Kurang {{ $targetBelajarMenit - $totalBelajarMenit }} menit)
                 @else
@@ -482,13 +480,12 @@
                     <div class="alloc-label">Pemulihan Mental</div>
                     <div class="alloc-title">Waktu Istirahat</div>
                 </div>
-                <div class="icon-box"><i class="bi bi-moon-stars-fill"></i></div>
             </div>
             <div class="alloc-time">
                 {{ intdiv($totalIstirahatMenit, 60) }} <span>Jam</span> {{ $totalIstirahatMenit % 60 }} <span>Menit</span>
             </div>
             <div class="alloc-target">
-                <i class="bi bi-clock-history me-1"></i>Rekomendasi jeda: {{ intdiv($targetIstirahatMenit, 60) }} Jam {{ $targetIstirahatMenit % 60 }} Menit
+                Rekomendasi jeda: {{ intdiv($targetIstirahatMenit, 60) }} Jam {{ $targetIstirahatMenit % 60 }} Menit
             </div>
             <div class="alloc-progress-label">
                 <span>Alokasi Istirahat Terpenuhi</span>
@@ -504,9 +501,6 @@
 
 {{-- ══ MODUL SESI BELAJAR MANDIRI ══ --}}
 <div class="rs-session-card">
-    <div class="session-icon">
-        <i class="bi bi-stopwatch-fill"></i>
-    </div>
     <div class="session-info">
         <div class="s-label">Modul Pengatur Fokus</div>
         <div class="s-title">Sesi Belajar Mandiri</div>
@@ -514,7 +508,7 @@
     </div>
     <div class="session-actions">
         <a href="#" class="btn btn-rs-outline btn-sm">
-            <i class="bi bi-pause-circle me-1"></i>Ambil Jeda (10m)
+            Ambil Jeda (10m)
         </a>
         <a href="{{ route('timer') }}" class="btn btn-rs-primary btn-sm">
             <i class="bi bi-play-fill me-1"></i>Mulai Belajar
@@ -524,14 +518,14 @@
 
 {{-- ══ AKTIVITAS TERKINI & RIWAYAT SESI ══ --}}
 <div class="rs-activity-header">
-    <h6><i class="bi bi-clock-history me-2"></i>Aktivitas Terkini &amp; Riwayat Sesi</h6>
+    <h6>Aktivitas Terkini &amp; Riwayat Sesi</h6>
     <a href="{{ route('catat') }}">Lihat Semua Catatan &rarr;</a>
 </div>
 
 @forelse($riwayatHariIni as $sesi)
 <div class="rs-activity-item">
     <div class="act-icon {{ $sesi->tipe === 'jeda' ? 'break' : 'study' }}">
-        <i class="bi bi-{{ $sesi->tipe === 'jeda' ? 'cup-hot' : 'code-slash' }}"></i>
+        <i class="bi bi-{{ $sesi->tipe === 'jeda' ? 'cup-hot' : 'book' }}"></i>
     </div>
     <div class="act-info">
         <div class="act-title">
@@ -558,14 +552,12 @@
 </div>
 @empty
 <div class="rs-empty-hint">
-    <i class="bi bi-plus-circle me-1"></i>
     Belum ada sesi tercatat hari ini. Tekan <strong>"Mulai Belajar"</strong> untuk mencatat sesi baru.
 </div>
 @endforelse
 
 @if($riwayatHariIni->count() > 0)
 <div class="rs-empty-hint" style="margin-top:8px;">
-    <i class="bi bi-info-circle me-1"></i>
     Semua sesi tersimpan di database. Lihat ringkasan mingguan di halaman
     <a href="{{ route('ringkasan') }}" style="color:var(--rs-black);font-weight:600;">Ringkasan</a>.
 </div>

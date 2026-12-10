@@ -57,7 +57,7 @@
 <div class="rs-admin-header d-flex justify-content-between align-items-start flex-wrap gap-2">
     <div>
         <div class="breadcrumb-label">
-            <i class="bi bi-shield-check me-1"></i>ADMIN PANEL &bull; RESTUDY
+            ADMIN PANEL &bull; RESTUDY
         </div>
         <h1>Dashboard Admin</h1>
         <p>Selamat datang, <strong>{{ auth()->user()->name }}</strong>. Pantau aktivitas sistem di sini.</p>
@@ -75,7 +75,6 @@
         <div class="rs-stat-card">
             <div class="d-flex justify-content-between align-items-start">
                 <div class="sc-label">Total Mahasiswa</div>
-                <i class="bi bi-people sc-icon"></i>
             </div>
             <div class="sc-num">{{ $totalMahasiswa }}</div>
             <div class="sc-desc">Akun mahasiswa terdaftar</div>
@@ -85,7 +84,6 @@
         <div class="rs-stat-card">
             <div class="d-flex justify-content-between align-items-start">
                 <div class="sc-label">Semester 1</div>
-                <i class="bi bi-mortarboard sc-icon"></i>
             </div>
             <div class="sc-num">{{ \App\Models\User::where('role','mahasiswa')->where('semester','1')->count() }}</div>
             <div class="sc-desc">Mahasiswa baru aktif</div>
@@ -95,7 +93,6 @@
         <div class="rs-stat-card">
             <div class="d-flex justify-content-between align-items-start">
                 <div class="sc-label">Daftar Hari Ini</div>
-                <i class="bi bi-person-plus sc-icon"></i>
             </div>
             <div class="sc-num">{{ \App\Models\User::where('role','mahasiswa')->whereDate('created_at', today())->count() }}</div>
             <div class="sc-desc">Registrasi baru hari ini</div>
@@ -105,7 +102,6 @@
         <div class="rs-stat-card">
             <div class="d-flex justify-content-between align-items-start">
                 <div class="sc-label">Total Admin</div>
-                <i class="bi bi-shield sc-icon"></i>
             </div>
             <div class="sc-num">{{ \App\Models\User::where('role','admin')->count() }}</div>
             <div class="sc-desc">Akun administrator</div>
@@ -117,18 +113,18 @@
 <div class="row g-3">
     <div class="col-md-6">
         <div class="rs-info-card">
-            <div class="ic-title"><i class="bi bi-people me-2"></i>Manajemen Mahasiswa</div>
+            <div class="ic-title">Manajemen Mahasiswa</div>
             <div class="ic-desc">Lihat daftar seluruh mahasiswa yang terdaftar di sistem Restudy.</div>
             <div class="rs-admin-action-row">
                 <a href="{{ route('admin.mahasiswa') }}" class="btn btn-rs-primary btn-sm">
-                    <i class="bi bi-list-ul me-1"></i>Lihat Semua Mahasiswa
+                    Lihat Semua Mahasiswa
                 </a>
             </div>
         </div>
     </div>
     <div class="col-md-6">
         <div class="rs-info-card">
-            <div class="ic-title"><i class="bi bi-info-circle me-2"></i>Informasi Sistem</div>
+            <div class="ic-title">Informasi Sistem</div>
             <div class="ic-desc">Detail konfigurasi dan versi aplikasi Restudy yang sedang berjalan.</div>
             <div class="mt-2">
                 <div style="font-size:12px;color:var(--rs-muted);display:flex;flex-direction:column;gap:4px;">

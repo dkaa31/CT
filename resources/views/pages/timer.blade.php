@@ -373,7 +373,7 @@
 <div class="rs-timer-header">
     <div>
         <div class="modul-label">
-            <i class="bi bi-stopwatch me-1"></i>MODUL 01
+            MODUL 01
             <span class="focus-badge" id="statusFokusLabel">
                 <i class="bi bi-circle-fill" style="font-size:7px;vertical-align:middle;"></i> Siap Belajar
             </span>
@@ -382,7 +382,7 @@
     </div>
     <div class="d-flex align-items-center gap-2 flex-wrap">
         <span class="sks-pill">
-            <i class="bi bi-mortarboard me-1"></i>Semester {{ auth()->user()->semester ?? '1' }}
+            Semester {{ auth()->user()->semester ?? '1' }}
         </span>
         {{-- Form input nama sesi --}}
         <div style="display:flex;gap:8px;align-items:center;">
@@ -399,15 +399,12 @@
 {{-- ══ META BAR ══ --}}
 <div class="rs-timer-meta">
     <div class="meta-item">
-        <i class="bi bi-clock"></i>
         <span>TARGET: 02:00:00</span>
     </div>
     <div class="meta-item">
-        <i class="bi bi-arrow-repeat"></i>
         <span>LOOP_ID #CS101-W03</span>
     </div>
     <div class="meta-item">
-        <i class="bi bi-lightning-charge-fill" style="color:#b5451b;"></i>
         <span>ENERGI: <strong style="color:#0d0d0d;">85%</strong></span>
     </div>
 </div>
@@ -434,7 +431,6 @@
                         <div class="timer-display" id="timerDisplay">00:00:00</div>
                         <div class="timer-sub">Siklus Pomodoro Mahasiswa</div>
                         <div class="timer-intensity">
-                            <i class="bi bi-lightning-charge-fill"></i>
                             Fokus Intensitas: <span id="intensityLabel">Stabil</span>
                         </div>
                     </div>
@@ -443,7 +439,6 @@
 
             {{-- Break Alert --}}
             <div class="rs-break-alert">
-                <i class="bi bi-geo-alt-fill"></i>
                 <div>
                     <div class="alert-title">Ambil jeda setelah 2 jam</div>
                     <div class="alert-desc">
@@ -460,23 +455,22 @@
                     <i class="bi bi-pause-circle me-1"></i>Jeda Sesi
                 </button>
                 <button class="btn btn-rs-primary" id="btnFinish" onclick="finishSession()">
-                    <i class="bi bi-check-circle me-1"></i>Selesai &amp; Simpan
+                    Selesai &amp; Simpan
                 </button>
             </div>
 
             {{-- Tombol Sekunder --}}
             <div class="rs-timer-actions-secondary">
                 <button class="btn btn-rs-outline btn-sm" onclick="addTime(5)">
-                    <i class="bi bi-plus-circle me-1"></i>+5 Menit Ekstensi
+                    +5 Menit Ekstensi
                 </button>
                 <button class="btn btn-rs-outline btn-sm" onclick="simpanJedaCepat()">
-                    <i class="bi bi-cup-hot me-1"></i>Ambil Jeda (10m)
+                    Ambil Jeda (10m)
                 </button>
             </div>
 
             {{-- Tips Banner --}}
             <div class="rs-tips-banner" id="tipsBanner">
-                <i class="bi bi-bell-slash"></i>
                 <div>
                     <div class="tips-title">Tips Fokus Mahasiswa Baru:</div>
                     <div class="tips-desc">
@@ -498,8 +492,8 @@
         {{-- Catatan Cepat --}}
         <div class="rs-notes-card">
             <div class="notes-header">
-                <span class="notes-title"><i class="bi bi-journal-bookmark me-1"></i>Catatan Cepat Sesi</span>
-                <span class="notes-auto"><i class="bi bi-cloud-check me-1"></i>Otomatis Tersimpan</span>
+                <span class="notes-title">Catatan Cepat Sesi</span>
+                <span class="notes-auto">Otomatis Tersimpan</span>
             </div>
 
             <div class="notes-sub-label">IDE / Rangkuman Singkat</div>
@@ -525,7 +519,7 @@
         {{-- Keseimbangan Hari Ini --}}
         <div class="rs-notes-card">
             <div class="notes-header">
-                <span class="notes-title"><i class="bi bi-bar-chart me-1"></i>Keseimbangan Hari Ini</span>
+                <span class="notes-title">Keseimbangan Hari Ini</span>
                 <span class="ideal-label">Ideal 60:40</span>
             </div>
             <div class="rs-balance-mini">
@@ -545,7 +539,6 @@
                 </div>
             </div>
             <div class="rs-tips-banner" style="margin-top:8px;padding:10px 12px;">
-                <i class="bi bi-signpost-2" style="font-size:13px;"></i>
                 <div class="tips-desc" style="font-size:11px;">
                     Setelah sesi ini, luangkan 15 menit jalan santai keluar ruangan.
                 </div>
@@ -702,7 +695,7 @@ function finishSession() {
 
     const btn = document.getElementById('btnFinish');
     btn.disabled = true;
-    btn.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Menyimpan...';
+    btn.innerHTML = 'Menyimpan...';
 
     fetch('{{ route("sesi.store") }}', {
         method: 'POST',
@@ -736,7 +729,7 @@ function finishSession() {
     })
     .catch(err => {
         btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-check-circle me-1"></i>Selesai &amp; Simpan';
+        btn.innerHTML = 'Selesai &amp; Simpan';
         showToastTimer('Gagal menyimpan: ' + err.message);
     });
 }

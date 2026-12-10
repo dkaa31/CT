@@ -536,7 +536,7 @@
 <div class="d-flex justify-content-between align-items-start mb-4">
     <div class="rs-atur-header mb-0">
         <div class="breadcrumb-label">
-            <i class="bi bi-gear me-1"></i>MODUL 04 &bull; KONFIGURASI SISTEM
+            MODUL 04 &bull; KONFIGURASI SISTEM
         </div>
         <h1>Pengaturan Akun &amp; Aplikasi</h1>
         <p class="atur-desc">Kelola preferensi notifikasi, target belajar, dan data pribadimu.</p>
@@ -557,7 +557,6 @@
         <div class="sc-header">
             <div>
                 <div class="sc-title">
-                    <i class="bi bi-bell"></i>
                     Preferensi Notifikasi
                 </div>
                 <p class="sc-desc">Pengaturan sinyal pengingat berkala untuk menjaga ritme istirahat</p>
@@ -604,7 +603,6 @@
         <div class="sc-header">
             <div>
                 <div class="sc-title">
-                    <i class="bi bi-sliders"></i>
                     Target &amp; Preferensi Belajar
                 </div>
                 <p class="sc-desc">Parameter ambang batas evaluasi algoritma keseimbangan semester 1</p>
@@ -630,7 +628,6 @@
             </div>
             <div class="col-md-6">
                 <label class="rs-input-label">
-                    <i class="bi bi-moon-stars"></i>
                     Waktu Tidur Ideal
                 </label>
                 <div class="rs-select-wrap">
@@ -677,7 +674,6 @@
         <div class="sc-header">
             <div>
                 <div class="sc-title">
-                    <i class="bi bi-shield-lock"></i>
                     Manajemen Data &amp; Privasi
                 </div>
                 <p class="sc-desc">Kendali penuh atas data pribadi yang tersimpan di akunmu</p>
@@ -687,7 +683,6 @@
 
         {{-- Penyimpanan Terisolasi --}}
         <div class="rs-data-row">
-            <div class="dr-icon"><i class="bi bi-lock-fill"></i></div>
             <div class="dr-info">
                 <div class="dr-title">Data Terhubung ke Akun</div>
                 <div class="dr-desc">
@@ -786,7 +781,7 @@
 
                 <div>
                     <label class="rs-input-label">
-                        <i class="bi bi-calendar3 me-1"></i>Tanggal Mulai Kuliah
+                        Tanggal Mulai Kuliah
                     </label>
                     <input type="date" id="editTanggalMulai" class="rs-select" style="font-weight:400;"
                         value="{{ auth()->user()->tanggal_mulai_kuliah ? auth()->user()->tanggal_mulai_kuliah->format('Y-m-d') : '' }}">
@@ -815,7 +810,7 @@
 
                 <div style="display:flex;gap:8px;margin-top:4px;">
                     <button class="btn btn-rs-primary btn-sm flex-fill" onclick="simpanProfil()">
-                        <i class="bi bi-check-circle me-1"></i>Simpan
+                        Simpan
                     </button>
                     <button class="btn btn-rs-outline btn-sm" onclick="toggleEditProfil(false)">
                         Batal
@@ -850,7 +845,7 @@
             </div>
 
             <button class="btn btn-rs-outline w-100 mt-3 btn-sm" onclick="toggleEditProfil(true)">
-                <i class="bi bi-pencil me-1"></i>Edit Profil
+                Edit Profil
             </button>
         </div>
     </div>
@@ -858,7 +853,6 @@
     {{-- Blueprint Lo-Fi --}}
     <div class="rs-blueprint-card">
         <div class="bp-title">
-            <i class="bi bi-layout-text-window"></i>
             Prinsip Blueprint Lo-Fi
         </div>
         <div class="bp-desc">
@@ -901,7 +895,7 @@
 
 {{-- Toast --}}
 <div class="rs-toast" id="toastMsg">
-    <i class="bi bi-check-circle-fill"></i>
+    <i class="bi bi-check-circle-fill" id="toastIcon"></i>
     <span id="toastText">Pengaturan tersimpan.</span>
 </div>
 
@@ -917,10 +911,10 @@ async function simpanProfil() {
     const passwordConfirm = document.getElementById('editPasswordConfirm').value;
 
     if (password && password !== passwordConfirm) {
-        showToast('❌ Konfirmasi password tidak cocok.', false); return;
+        showToast('Konfirmasi password tidak cocok.', false); return;
     }
     if (password && password.length < 8) {
-        showToast('❌ Password minimal 8 karakter.', false); return;
+        showToast('Password minimal 8 karakter.', false); return;
     }
 
     try {
@@ -949,7 +943,7 @@ async function simpanProfil() {
             const firstError = data.errors
                 ? Object.values(data.errors)[0][0]
                 : (data.message || 'Gagal menyimpan.');
-            showToast('❌ ' + firstError, false);
+            showToast(firstError, false);
             return;
         }
 
@@ -976,11 +970,11 @@ async function simpanProfil() {
         document.getElementById('editPassword').value        = '';
         document.getElementById('editPasswordConfirm').value = '';
 
-        showToast('✓ ' + data.message);
+        showToast(data.message);
         toggleEditProfil(false);
 
     } catch (e) {
-        showToast('❌ Koneksi ke server gagal.', false);
+        showToast('Koneksi ke server gagal.', false);
     }
 }
 </script>
@@ -1043,12 +1037,12 @@ async function simpanPengaturan() {
         const data = await res.json();
         if (!res.ok) {
             const pesan = data.message || 'Gagal menyimpan pengaturan.';
-            showToast('❌ ' + pesan, false);
+            showToast(pesan, false);
             return;
         }
-        showToast('✓ ' + data.message);
+        showToast(data.message);
     } catch (e) {
-        showToast('❌ Koneksi ke server gagal.', false);
+        showToast('Koneksi ke server gagal.', false);
     }
 }
 
@@ -1076,10 +1070,10 @@ async function hapusSemuaData() {
             },
         });
         const data = await res.json();
-        showToast(data.success ? '✓ ' + data.message : '❌ ' + data.message, data.success);
+        showToast(data.message, data.success);
         if (data.success) setTimeout(() => window.location.reload(), 1500);
     } catch (e) {
-        showToast('❌ Koneksi ke server gagal.', false);
+        showToast('Koneksi ke server gagal.', false);
     }
 }
 
@@ -1089,6 +1083,7 @@ function showToast(msg, ok = true) {
     const text  = document.getElementById('toastText');
     text.textContent = msg;
     toast.style.background = ok ? 'var(--rs-black)' : '#c62828';
+    document.getElementById('toastIcon').className = ok ? 'bi bi-check-circle-fill' : 'bi bi-exclamation-circle-fill';
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 2500);
 }

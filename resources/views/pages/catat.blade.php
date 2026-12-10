@@ -358,12 +358,11 @@
 <div class="rs-form-header d-flex justify-content-between align-items-start">
     <div>
         <div class="form-breadcrumb">
-            <i class="bi bi-journal-bookmark me-1"></i>
             FORM // LOG-01 &bull; MODUL LOGGING HARIAN MAHASISWA
         </div>
         <div class="d-flex align-items-center gap-2 mb-1">
             <span style="background:var(--rs-light);border:1px solid var(--rs-border);border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;color:var(--rs-muted);">
-                <i class="bi bi-journal-check me-1"></i>JURNAL EVALUASI DIRI
+                JURNAL EVALUASI DIRI
             </span>
         </div>
         <h1>Catat Kondisi Harian</h1>
@@ -377,7 +376,7 @@
         <div class="d-flex align-items-center justify-content-end gap-2 mt-1">
             @if($catatan)
                 <span class="draft-pill" style="background:#e8f5e9;color:#2d6a4f;border-color:#a5d6a7;">
-                    <i class="bi bi-check-circle me-1"></i>TERSIMPAN
+                    TERSIMPAN
                 </span>
             @else
                 <span class="draft-pill">BELUM DICATAT</span>
@@ -399,33 +398,31 @@
                 <div class="section-desc">Catat interval pemulihan fisik sebelum memulai perkuliahan</div>
             </div>
         </div>
-        <i class="bi bi-moon-stars section-icon"></i>
     </div>
 
     <div class="row g-3">
         <div class="col-md-6">
             <div class="rs-input-group">
-                <label><i class="bi bi-moon me-1"></i>Jam Tidur Semalam <span style="font-weight:400;color:var(--rs-muted);">(Mulai terlelap)</span></label>
+                <label>Jam Tidur Semalam <span style="font-weight:400;color:var(--rs-muted);">(Mulai terlelap)</span></label>
                 <input type="time" class="rs-input" id="jamTidur" name="jam_tidur"
             value="{{ old('jam_tidur', $catatan?->jam_tidur ? \Carbon\Carbon::parse($catatan->jam_tidur)->format('H:i') : '23:00') }}"
             onchange="hitungTidur()" required>
-                <div class="input-hint"><i class="bi bi-info-circle me-1"></i>Rekomendasi mahasiswa: Sebelum pukul 00:00 WIB</div>
+                <div class="input-hint">Rekomendasi mahasiswa: Sebelum pukul 00:00 WIB</div>
             </div>
         </div>
         <div class="col-md-6">
             <div class="rs-input-group">
-                <label><i class="bi bi-sunrise me-1"></i>Jam Bangun Pagi Ini <span style="font-weight:400;color:var(--rs-muted);">(Awal aktivitas)</span></label>
+                <label>Jam Bangun Pagi Ini <span style="font-weight:400;color:var(--rs-muted);">(Awal aktivitas)</span></label>
                 <input type="time" class="rs-input" id="jamBangun" name="jam_bangun"
             value="{{ old('jam_bangun', $catatan?->jam_bangun ? \Carbon\Carbon::parse($catatan->jam_bangun)->format('H:i') : '06:00') }}"
             onchange="hitungTidur()" required>
-                <div class="input-hint"><i class="bi bi-info-circle me-1"></i>Waktu ideal persiapan kelas pagi (07:30 WIB)</div>
+                <div class="input-hint">Waktu ideal persiapan kelas pagi (07:30 WIB)</div>
             </div>
         </div>
     </div>
 
     <div class="rs-sleep-calc" id="sleepCalc">
         <div class="calc-left">
-            <i class="bi bi-arrow-repeat" style="font-size:16px;"></i>
             <span>KALKULASI OTOMATIS &nbsp; Total Waktu Tidur:
                 <strong id="totalTidur">7 Jam</strong>
             </span>
@@ -447,7 +444,6 @@
                 <div class="section-desc">Berapa besar konsentrasi yang kamu rasakan saat menyerap materi hari ini?</div>
             </div>
         </div>
-        <i class="bi bi-bullseye section-icon"></i>
     </div>
 
     <div class="rs-scale" id="scaleFokus">
@@ -493,7 +489,6 @@
                 <div class="section-desc">Kapasitas energi tubuhmu untuk menjalani beban kuliah semester ini</div>
             </div>
         </div>
-        <i class="bi bi-battery-half section-icon"></i>
     </div>
 
     <div class="rs-scale" id="scaleLelah">
@@ -539,46 +534,38 @@
                 <div class="section-desc">Identifikasi pemicu penurunan fokus atau rasa lelah hari ini</div>
             </div>
         </div>
-        <i class="bi bi-exclamation-triangle section-icon"></i>
     </div>
 
     <label class="rs-label mb-2 d-block">Penyebab Gangguan Utama</label>
 
     <div id="gangguanList">
         <div class="rs-gangguan-item selected" onclick="pilihGangguan(this, 'Media Sosial & Notifikasi HP')">
-            <span class="gangguan-icon"><i class="bi bi-phone"></i></span>
             <span>Media Sosial &amp; Notifikasi HP</span>
             <i class="bi bi-check-circle-fill gangguan-check"></i>
         </div>
         <div class="rs-gangguan-item" onclick="pilihGangguan(this, 'Ngantuk / Kurang Tidur')">
-            <span class="gangguan-icon"><i class="bi bi-moon-stars"></i></span>
             <span>Ngantuk / Kurang Tidur</span>
             <i class="bi bi-check-circle-fill gangguan-check"></i>
         </div>
         <div class="rs-gangguan-item" onclick="pilihGangguan(this, 'Lingkungan Bising')">
-            <span class="gangguan-icon"><i class="bi bi-volume-up"></i></span>
             <span>Lingkungan Bising</span>
             <i class="bi bi-check-circle-fill gangguan-check"></i>
         </div>
         <div class="rs-gangguan-item" onclick="pilihGangguan(this, 'Tugas Menumpuk / Deadline')">
-            <span class="gangguan-icon"><i class="bi bi-clipboard-check"></i></span>
             <span>Tugas Menumpuk / Deadline</span>
             <i class="bi bi-check-circle-fill gangguan-check"></i>
         </div>
         <div class="rs-gangguan-item" onclick="pilihGangguan(this, 'Game Online / Hiburan')">
-            <span class="gangguan-icon"><i class="bi bi-controller"></i></span>
             <span>Game Online / Hiburan</span>
             <i class="bi bi-check-circle-fill gangguan-check"></i>
         </div>
         <div class="rs-gangguan-item" onclick="pilihGangguan(this, 'Tidak Ada Hambatan')">
-            <span class="gangguan-icon"><i class="bi bi-check-circle"></i></span>
             <span>Tidak Ada Hambatan</span>
             <i class="bi bi-check-circle-fill gangguan-check"></i>
         </div>
     </div>
     <input type="hidden" id="nilaiGangguan" name="gangguan" value="{{ old('gangguan', $catatan?->gangguan ?? 'Media Sosial & Notifikasi HP') }}">
     <div class="input-hint mt-2">
-        <i class="bi bi-lightbulb me-1"></i>
         Wireframe tip: Digunakan untuk analitik rekomendasi istirahat di dashboard mingguan.
     </div>
 </div>
@@ -593,7 +580,6 @@
                 <div class="section-desc">Tulis refleksi singkat atau pencapaian belajar yang ingin diingat</div>
             </div>
         </div>
-        <i class="bi bi-text-left section-icon"></i>
     </div>
 
     <label style="font-size:12px;font-weight:600;color:var(--rs-black);display:block;margin-bottom:6px;">
@@ -615,15 +601,14 @@
 {{-- ══ FORM FOOTER ══ --}}
 <div class="rs-form-footer">
     <div class="autosave-hint">
-        <i class="bi bi-database-check text-rs-muted"></i>
         Data tersimpan aman di database &bull; Privat per akun
     </div>
     <div class="btn-group">
         <a href="{{ route('beranda') }}" class="btn btn-rs-outline">
-            <i class="bi bi-x me-1"></i>Batal
+            Batal
         </a>
         <button type="submit" class="btn btn-rs-primary">
-            <i class="bi bi-check-lg me-1"></i>Simpan Catatan Harian
+            Simpan Catatan Harian
         </button>
     </div>
 </div>

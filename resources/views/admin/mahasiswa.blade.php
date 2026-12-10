@@ -62,7 +62,7 @@
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
     <div>
         <div style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--rs-muted);margin-bottom:4px;">
-            <i class="bi bi-shield-check me-1"></i>ADMIN PANEL &bull; MANAJEMEN AKUN
+            ADMIN PANEL &bull; MANAJEMEN AKUN
         </div>
         <h1 style="font-size:24px;font-weight:800;color:var(--rs-black);letter-spacing:-0.5px;margin:0;">
             Daftar Mahasiswa
@@ -75,7 +75,7 @@
 
 <div class="rs-table-card">
     <div class="tc-header">
-        <span class="tc-title"><i class="bi bi-people me-2"></i>Semua Mahasiswa Terdaftar</span>
+        <span class="tc-title">Semua Mahasiswa Terdaftar</span>
         <span class="tc-count">{{ $mahasiswaList->count() }} mahasiswa</span>
     </div>
 
@@ -107,7 +107,6 @@
                 @empty
                 <tr class="rs-empty-row">
                     <td colspan="6">
-                        <i class="bi bi-people" style="font-size:24px;display:block;margin-bottom:8px;"></i>
                         Belum ada mahasiswa yang terdaftar.
                     </td>
                 </tr>

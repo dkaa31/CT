@@ -18,7 +18,7 @@
     @csrf
 
     <div class="rs-form-group">
-        <label for="name"><i class="bi bi-person me-1"></i>Nama Lengkap</label>
+        <label for="name">Nama Lengkap</label>
         <input type="text" id="name" name="name"
             class="rs-input {{ $errors->has('name') ? 'is-invalid' : '' }}"
             value="{{ old('name') }}" placeholder="Contoh: Budi Santoso" required autofocus>
@@ -26,7 +26,7 @@
     </div>
 
     <div class="rs-form-group">
-        <label for="nim"><i class="bi bi-credit-card me-1"></i>NIM</label>
+        <label for="nim">NIM</label>
         <input type="text" id="nim" name="nim"
             class="rs-input {{ $errors->has('nim') ? 'is-invalid' : '' }}"
             value="{{ old('nim') }}" placeholder="Contoh: 1267050065" required>
@@ -34,7 +34,7 @@
     </div>
 
     <div class="rs-form-group">
-        <label for="semester"><i class="bi bi-mortarboard me-1"></i>Semester Aktif</label>
+        <label for="semester">Semester Aktif</label>
         <select id="semester" name="semester"
             class="rs-input {{ $errors->has('semester') ? 'is-invalid' : '' }}" required>
             @foreach(range(1, 8) as $s)
@@ -47,7 +47,7 @@
     </div>
 
     <div class="rs-form-group">
-        <label for="email"><i class="bi bi-envelope me-1"></i>Email</label>
+        <label for="email">Email</label>
         <input type="email" id="email" name="email"
             class="rs-input {{ $errors->has('email') ? 'is-invalid' : '' }}"
             value="{{ old('email') }}" placeholder="mahasiswa@universitas.ac.id" required>
@@ -55,7 +55,7 @@
     </div>
 
     <div class="rs-form-group">
-        <label for="password"><i class="bi bi-lock me-1"></i>Password</label>
+        <label for="password">Password</label>
         <input type="password" id="password" name="password"
             class="rs-input {{ $errors->has('password') ? 'is-invalid' : '' }}"
             placeholder="Minimal 8 karakter" required autocomplete="new-password">
@@ -63,13 +63,12 @@
     </div>
 
     <div class="rs-form-group">
-        <label for="password_confirmation"><i class="bi bi-lock-fill me-1"></i>Konfirmasi Password</label>
+        <label for="password_confirmation">Konfirmasi Password</label>
         <input type="password" id="password_confirmation" name="password_confirmation"
             class="rs-input" placeholder="Ulangi password" required autocomplete="new-password">
     </div>
 
     <button type="submit" class="btn-rs-primary">
-        <i class="bi bi-person-plus"></i>
         Buat Akun &amp; Mulai Belajar
     </button>
 </form>

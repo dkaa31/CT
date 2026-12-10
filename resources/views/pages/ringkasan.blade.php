@@ -465,14 +465,13 @@
 <div class="rs-ring-header">
     <div>
         <div class="breadcrumb-label">
-            <i class="bi bi-graph-up me-1"></i>ANALITIK &bull; SEMESTER {{ auth()->user()->semester ?? 1 }} {{ now()->month >= 7 && now()->month <= 12 ? 'GANJIL' : 'GENAP' }}
+            ANALITIK &bull; SEMESTER {{ auth()->user()->semester ?? 1 }} {{ now()->month >= 7 && now()->month <= 12 ? 'GANJIL' : 'GENAP' }}
         </div>
         <h1>Ringkasan Mingguan</h1>
         <p class="ring-desc">Evaluasi ritme belajar terstruktur, kuantitas istirahat, dan indikator beban kognitif 7 hari.</p>
     </div>
     <div class="header-actions">
         <div class="rs-week-selector">
-            <i class="bi bi-calendar3"></i>
             {{ $startDate->format('j M') }} – {{ $endDate->format('j M Y') }}
         </div>
         <button class="btn btn-rs-outline btn-sm" disabled title="Segera tersedia">
@@ -490,9 +489,8 @@
             <div class="d-flex justify-content-between align-items-start">
                 <div>
                     <div class="metric-label">Metrik Akademik</div>
-                    <div class="metric-title"><i class="bi bi-book"></i> Rata-rata Belajar/Hari</div>
+                    <div class="metric-title">Rata-rata Belajar/Hari</div>
                 </div>
-                <i class="bi bi-book metric-icon"></i>
             </div>
             <div class="metric-value">{{ number_format($rataRataBelajar, 1) }} <span class="unit">Jam</span></div>
             @php
@@ -520,9 +518,8 @@
             <div class="d-flex justify-content-between align-items-start">
                 <div>
                     <div class="metric-label">Pemulihan Fisik</div>
-                    <div class="metric-title"><i class="bi bi-moon-stars"></i> Rata-rata Tidur</div>
+                    <div class="metric-title">Rata-rata Tidur</div>
                 </div>
-                <i class="bi bi-moon-stars metric-icon"></i>
             </div>
             <div class="metric-value">{{ number_format($rataRataTidur, 1) }} <span class="unit">Jam</span></div>
             @php
@@ -550,9 +547,8 @@
             <div class="d-flex justify-content-between align-items-start">
                 <div>
                     <div class="metric-label">Indeks Harmoni</div>
-                    <div class="metric-title"><i class="bi bi-bar-chart"></i> Tingkat Keseimbangan</div>
+                    <div class="metric-title">Tingkat Keseimbangan</div>
                 </div>
-                <i class="bi bi-bar-chart metric-icon"></i>
             </div>
             <div class="metric-value" style="font-size:38px;">{{ $indeksKeseimbangan }}%</div>
             <div class="d-flex align-items-center gap-2 mb-1">
@@ -637,10 +633,9 @@
         <div class="rs-panel-card">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
-                    <div class="panel-title"><i class="bi bi-graph-up-arrow"></i> Pola Fokus &amp; Kelelahan</div>
+                    <div class="panel-title">Pola Fokus &amp; Kelelahan</div>
                     <div class="panel-desc">Korelasi kuantitatif tidur cukup (&gt;7j) terhadap skor konsentrasi tugas</div>
                 </div>
-                <i class="bi bi-bullseye" style="color:var(--rs-muted);font-size:16px;"></i>
             </div>
 
             {{-- Mini sparkline SVG: durasi tidur per hari --}}
@@ -692,10 +687,9 @@
         <div class="rs-panel-card">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
-                    <div class="panel-title"><i class="bi bi-dash-circle"></i> Gangguan Paling Sering</div>
+                    <div class="panel-title">Gangguan Paling Sering</div>
                     <div class="panel-desc">Dirangkum dari catatan harian 7 hari terakhir</div>
                 </div>
-                <i class="bi bi-dash-circle" style="color:var(--rs-muted);font-size:16px;"></i>
             </div>
 
             @forelse($gangguanTop as $index => $g)
@@ -713,13 +707,12 @@
                 </div>
             @empty
                 <div style="text-align:center;padding:32px 12px;color:var(--rs-muted);font-size:13px;">
-                    <i class="bi bi-emoji-smile" style="font-size:28px;display:block;margin-bottom:8px;"></i>
                     Belum ada gangguan yang dicatat minggu ini.
                 </div>
             @endforelse
 
             <a href="{{ route('catat') }}" class="btn btn-rs-outline btn-sm w-100 mt-2">
-                <i class="bi bi-pencil me-1"></i>Catat Hari Ini
+                Catat Hari Ini
             </a>
         </div>
     </div>
@@ -751,9 +744,8 @@
     }
 @endphp
 <div class="rs-rekomendasi">
-    <div class="reko-icon"><i class="bi bi-lightbulb-fill"></i></div>
     <div>
-        <div class="reko-label"><i class="bi bi-stars me-1"></i>REKOMENDASI BERBASIS DATA MINGGUAN &nbsp;&bull;&nbsp; Prioritas Tinggi</div>
+        <div class="reko-label">REKOMENDASI BERBASIS DATA MINGGUAN &nbsp;&bull;&nbsp; Prioritas Tinggi</div>
         <div class="reko-text">{{ $rekoText }}</div>
     </div>
     <button class="reko-btn" onclick="window.location.href='{{ route('atur') }}'">

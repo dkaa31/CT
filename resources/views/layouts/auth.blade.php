@@ -48,7 +48,7 @@
             color: var(--rs-white);
             border-radius: 8px;
             display: flex; align-items: center; justify-content: center;
-            font-size: 18px;
+            font-size: 18px; font-weight: 900;
         }
         .rs-auth-logo .logo-text { font-size: 16px; font-weight: 800; color: var(--rs-black); letter-spacing: -0.3px; }
         .rs-auth-logo .logo-sub  { font-size: 11px; color: var(--rs-muted); font-weight: 400; display: block; }
@@ -136,7 +136,7 @@
     <div class="rs-auth-wrap">
         <div class="rs-auth-box">
             <a href="{{ route('landing') }}" class="rs-auth-logo">
-                <div class="logo-icon"><i class="bi bi-journals"></i></div>
+                <div class="logo-icon">R</div>
                 <div>
                     <div class="d-flex align-items-center gap-1">
                         <span class="logo-text">RESTUDY</span>

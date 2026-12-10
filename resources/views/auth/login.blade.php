@@ -27,7 +27,7 @@
     @csrf
 
     <div class="rs-form-group">
-        <label for="email"><i class="bi bi-envelope me-1"></i>Email</label>
+        <label for="email">Email</label>
         <input type="email" id="email" name="email" class="rs-input {{ $errors->has('email') ? 'is-invalid' : '' }}"
             value="{{ old('email') }}" placeholder="mahasiswa@universitas.ac.id" required autofocus autocomplete="username">
         @error('email')
@@ -37,7 +37,7 @@
 
     <div class="rs-form-group">
         <div class="d-flex justify-content-between align-items-center mb-1">
-            <label for="password" class="mb-0"><i class="bi bi-lock me-1"></i>Password</label>
+            <label for="password" class="mb-0">Password</label>
             @if (Route::has('password.request'))
                 <a href="{{ route('password.request') }}" style="font-size:11px;color:#8a8a8a;text-decoration:none;">Lupa password?</a>
             @endif
@@ -55,7 +55,6 @@
     </div>
 
     <button type="submit" class="btn-rs-primary">
-        <i class="bi bi-box-arrow-in-right"></i>
         Masuk ke Restudy
     </button>
 </form>

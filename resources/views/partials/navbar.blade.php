@@ -2,8 +2,8 @@
 
     {{-- Logo --}}
     <a href="{{ auth()->user()?->isAdmin() ? route('admin.dashboard') : route('beranda') }}" class="brand-logo">
-        <div class="rs-avatar" style="width:30px;height:30px;font-size:12px;border-radius:6px;">
-            <i class="bi bi-journals"></i>
+        <div class="rs-avatar" style="width:30px;height:30px;font-size:13px;font-weight:900;border-radius:6px;">
+            R
         </div>
         <div>
             <div class="d-flex align-items-center gap-1">
@@ -39,12 +39,12 @@
             {{ auth()->user()->isAdmin() ? 'Administrator' : 'NIM: ' . (auth()->user()->nim ?? '—') }}
         </div>
         <div class="rs-avatar" title="{{ auth()->user()->name }}">
-            <i class="bi bi-person-fill" style="font-size:14px;"></i>
+            {{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}
         </div>
         <form method="POST" action="{{ route('logout') }}" class="d-none d-md-block">
             @csrf
             <button type="submit" class="btn-rs-outline btn-sm"
-                style="font-size:11px;padding:5px 10px;cursor:pointer;background:none;">
+                style="font-size:11px;padding:5px 10px;cursor:pointer;background:none;" title="Keluar" aria-label="Keluar">
                 <i class="bi bi-box-arrow-right"></i>
             </button>
         </form>
@@ -59,17 +59,16 @@
     <div class="rs-mobile-menu" id="rsMobileMenu">
         @auth
             @if(auth()->user()->isMahasiswa())
-                <a href="{{ route('beranda') }}"   class="nav-link {{ request()->routeIs('beranda')   ? 'active' : '' }}"><i class="bi bi-house me-2"></i>Beranda</a>
-                <a href="{{ route('catat') }}"     class="nav-link {{ request()->routeIs('catat')     ? 'active' : '' }}"><i class="bi bi-pencil me-2"></i>Catat</a>
-                <a href="{{ route('ringkasan') }}" class="nav-link {{ request()->routeIs('ringkasan') ? 'active' : '' }}"><i class="bi bi-graph-up me-2"></i>Ringkasan</a>
-                <a href="{{ route('atur') }}"      class="nav-link {{ request()->routeIs('atur')      ? 'active' : '' }}"><i class="bi bi-gear me-2"></i>Atur</a>
+                <a href="{{ route('beranda') }}"   class="nav-link {{ request()->routeIs('beranda')   ? 'active' : '' }}">Beranda</a>
+                <a href="{{ route('catat') }}"     class="nav-link {{ request()->routeIs('catat')     ? 'active' : '' }}">Catat</a>
+                <a href="{{ route('ringkasan') }}" class="nav-link {{ request()->routeIs('ringkasan') ? 'active' : '' }}">Ringkasan</a>
+                <a href="{{ route('atur') }}"      class="nav-link {{ request()->routeIs('atur')      ? 'active' : '' }}">Atur</a>
             @elseif(auth()->user()->isAdmin())
-                <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
-                <a href="{{ route('admin.mahasiswa') }}" class="nav-link {{ request()->routeIs('admin.mahasiswa') ? 'active' : '' }}"><i class="bi bi-people me-2"></i>Mahasiswa</a>
+                <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">Dashboard</a>
+                <a href="{{ route('admin.mahasiswa') }}" class="nav-link {{ request()->routeIs('admin.mahasiswa') ? 'active' : '' }}">Mahasiswa</a>
             @endif
             <hr style="border-color:#e0e0e0;margin:8px 0;">
             <div style="font-size:11px;color:#8a8a8a;padding:4px 12px 8px;">
-                <i class="bi bi-person-circle me-1"></i>
                 {{ auth()->user()->name }}
                 &bull; {{ auth()->user()->isAdmin() ? 'Admin' : 'Sem ' . auth()->user()->semester }}
             </div>
