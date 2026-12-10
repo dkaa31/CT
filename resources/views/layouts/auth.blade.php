@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Restudy') — Manajemen Belajar & Istirahat</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-restudy.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
@@ -43,12 +44,7 @@
             text-decoration: none;
         }
         .rs-auth-logo .logo-icon {
-            width: 38px; height: 38px;
-            background: var(--rs-black);
-            color: var(--rs-white);
-            border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 18px; font-weight: 900;
+            height: 40px; width: auto; display: block;
         }
         .rs-auth-logo .logo-text { font-size: 16px; font-weight: 800; color: var(--rs-black); letter-spacing: -0.3px; }
         .rs-auth-logo .logo-sub  { font-size: 11px; color: var(--rs-muted); font-weight: 400; display: block; }
@@ -136,7 +132,7 @@
     <div class="rs-auth-wrap">
         <div class="rs-auth-box">
             <a href="{{ route('landing') }}" class="rs-auth-logo">
-                <div class="logo-icon">R</div>
+                <img src="{{ asset('images/logo-restudy.png') }}" alt="" class="logo-icon">
                 <div>
                     <div class="d-flex align-items-center gap-1">
                         <span class="logo-text">RESTUDY</span>

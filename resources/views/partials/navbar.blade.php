@@ -2,9 +2,7 @@
 
     {{-- Logo --}}
     <a href="{{ auth()->user()?->isAdmin() ? route('admin.dashboard') : route('beranda') }}" class="brand-logo">
-        <div class="rs-avatar" style="width:30px;height:30px;font-size:13px;font-weight:900;border-radius:6px;">
-            R
-        </div>
+        <img src="{{ asset('images/logo-restudy.png') }}" alt="" style="height:32px;width:auto;display:block;">
         <div>
             <div class="d-flex align-items-center gap-1">
                 <span style="font-size:14px;font-weight:800;color:#0d0d0d;letter-spacing:-0.3px;">RESTUDY</span>

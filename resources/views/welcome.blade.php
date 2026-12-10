@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restudy — Lacak Belajar & Istirahat Mahasiswa</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-restudy.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         :root {
@@ -24,11 +25,7 @@
         }
         .rs-nav .rs-wrap { height: 58px; display: flex; align-items: center; justify-content: space-between; }
         .rs-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
-        .rs-brand .b-icon {
-            width: 32px; height: 32px; background: var(--rs-black); color: var(--rs-white);
-            border-radius: 7px; display: flex; align-items: center; justify-content: center;
-            font-size: 15px; font-weight: 900;
-        }
+        .rs-brand .b-logo { height: 34px; width: auto; display: block; }
         .rs-brand .b-name { font-size: 15px; font-weight: 800; color: var(--rs-black); letter-spacing: -0.3px; }
         .rs-nav-links { display: flex; gap: 8px; align-items: center; }
         .btn-nl {
@@ -128,7 +125,7 @@
 <nav class="rs-nav">
     <div class="rs-wrap">
         <a href="{{ route('landing') }}" class="rs-brand">
-            <div class="b-icon">R</div>
+            <img src="{{ asset('images/logo-restudy.png') }}" alt="" class="b-logo">
             <span class="b-name">RESTUDY</span>
         </a>
         <div class="rs-nav-links">
