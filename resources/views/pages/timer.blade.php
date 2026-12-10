@@ -601,15 +601,20 @@
 <script>
 // ══ TIMER STATE ══
 let elapsedSeconds = 0;
-let targetSeconds  = 2 * 3600; // 2 jam
-let breakSeconds   = 2 * 3600; // jeda setelah 2 jam
-let isRunning      = true;
+let targetSeconds  = 2 * 3600; // 2 jam default
+let breakSeconds   = 2 * 3600;
+let isRunning      = false;
 let timerInterval  = null;
+let waktuMulai     = null; // diset saat startTimer dipanggil
 
-const circumference = 2 * Math.PI * 98; // radius = 98
+const circumference = 2 * Math.PI * 98;
 
 // ══ MULAI TIMER ══
 function startTimer() {
+    if (!waktuMulai) {
+        waktuMulai = new Date().toTimeString().slice(0, 8);
+    }
+    isRunning = true;
     timerInterval = setInterval(() => {
         if (!isRunning) return;
         elapsedSeconds++;
@@ -772,8 +777,6 @@ function toggleCheck(cb) {
 }
 
 // ══ AUTO-SAVE CATATAN & INIT ══
-let waktuMulai = new Date().toTimeString().slice(0, 8);
-
 document.addEventListener('DOMContentLoaded', () => {
     const note = document.getElementById('quickNote');
     const saved = localStorage.getItem('restudy_quicknote');
